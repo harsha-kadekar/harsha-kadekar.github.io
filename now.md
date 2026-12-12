@@ -23,8 +23,9 @@ updated: 2026-11-21
 - I continue to work for [Amazon - Amazon Web Services (AWS)](https://aws.amazon.com) as a Senior Software Development Engineer.
 ## Book Reading Update
 - I am currently reading
-	- [ಜುಗಾರಿ ಕ್ರಾಸ್ - Jugaari Cross](https://www.goodreads.com/book/show/5299627-jugaari-cross) by Poornachandra Tejaswi 
+	- [The Joy of X: A Guided Tour of Math, from One to Infinity](https://www.goodreads.com/book/show/13356649-the-joy-of-x) by Steven H. Strogatz
 - Books read in this year
+	- [ಜುಗಾರಿ ಕ್ರಾಸ್ - Jugaari Cross](https://www.goodreads.com/book/show/5299627-jugaari-cross) by Poornachandra Tejaswi 
 	- [The Chip : How Two Americans Invented the Microchip and Launched a Revolution](https://www.goodreads.com/book/show/543704.The_Chip_) by T.R. Reid
 	- [Cool Tokyo Guide: Adventures in the City of Kawaii Fashion, Train Sushi and Godzilla](https://www.goodreads.com/book/show/36334218-cool-tokyo-guide) by Abby Denson
 	- [The Incredible History of India's Geography](https://www.goodreads.com/book/show/25118502-the-incredible-history-of-india-s-geography) by Sanjeev Sanyal

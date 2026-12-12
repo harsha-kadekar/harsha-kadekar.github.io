@@ -8,6 +8,7 @@ updated: 2026-11-21
 
 - Author: **T. R. Reid**
 - GoodReads: [The Chip - How Two Americans Invented the Microchip and Launched a Revolution](https://www.goodreads.com/book/show/543704.The_Chip_)
+- My Rating: **4/5**
 
 The book is about the invention of the microchip. Along the way, it shows how a chain of discoveries in electronics led to it. It was a fascinating read, partly because it also explains many of the underlying electrical concepts. It starts with cathode rays and the discovery of the electron, then moves through vacuum tubes, semiconductors, and transistors to the microchip, and finally the pocket calculator. It also covers the logic gates behind digital computing, and it ties everything together by showing how each invention made the next one possible.
 
