@@ -2,15 +2,16 @@
 date: 2024-09-12
 layout: page
 title: now
-updated: 2026-11-21
+updated: 2026-12-19
 ---
 
-**Update Date: `2026-11-14`**
+**Update Date: `2026-12-19`**
 
 ## Personal Projects Update
 - I am working on building an app - [Citta](https://www.harsha-kadekar.blog/citta-a-personal-meditation-tracking-app.html) using LLM. I have recently released a new version of the app - ([github link](https://github.com/harsha-kadekar/citta/releases)). Do check out and ping me for any suggestions.
 - I completed my first technical book reading -  [Head First Design Patterns](https://www.amazon.com/Head-First-Design-Patterns-Brain-Friendly/dp/0596007124) for this year. I have started reading my second technical book - [How Linux Works](https://www.amazon.com/How-Linux-Works-Brian-Ward/dp/1718500408).
 - I have started working on building a personal files & photo backup solution. It is currently in the very high level design. Do checkout this github repository for updates regarding that project.
+- Updated the theme of the blog
 
 ## Life/Personal Update
 - Visited Arches & Canyon Lands National Park
