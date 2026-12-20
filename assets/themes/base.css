@@ -45,7 +45,13 @@ time, .count { font-variant-numeric: tabular-nums; }
 .site-mark path { vector-effect: non-scaling-stroke; }
 .layout-home .site-mark { stroke-width: 1.5px; }
 .mode { position: absolute; top: .6rem; right: .6rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.mode[hidden] { display: none; }
+.mode[hidden], .theme-pick[hidden] { display: none; }
+/* Theme menu, left of the mode button: icon and name, or the icon alone on narrow screens */
+.theme-pick { position: absolute; top: .6rem; right: 3.35rem; height: 2.75rem; display: flex; align-items: center; font-size: .85rem; }
+.theme-pick svg { position: absolute; left: .75rem; pointer-events: none; }
+.theme-pick select { height: 100%; padding: 0 .5rem 0 2.5rem; border: 0; border-radius: 0; appearance: none; background: none; color: inherit; font: inherit; cursor: pointer; field-sizing: content; }
+.theme-pick option { background: var(--bg); color: var(--ink); }
+@media (max-width: 56rem) { .theme-pick select { width: 2.75rem; padding: 0 0 0 2.75rem; } }
 /* Menu: Kannada above, English below */
 .site-nav a > span { display: block; line-height: 1.4; }
 .site-nav .sep { display: none; }

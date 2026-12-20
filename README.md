@@ -6,7 +6,7 @@ My personal blog, at https://www.harsha-kadekar.blog
 
     bundle exec jekyll serve --config _config.yml,_config.preview.yml
 
-Open http://localhost:4000. The buttons at the bottom right switch themes; they only exist in the preview.
+Open http://localhost:4000. The menu at the top right switches themes, as on the live site.
 
 ## Change the theme
 
@@ -26,8 +26,8 @@ The themes:
 ## Add a theme
 
 1. Copy a file in `assets/themes/`, for example to `assets/themes/new.css`.
-2. Add its name to `preview_themes` in `_config.preview.yml`, and to `daily_themes` in `_config.yml`.
-3. Add its page colours and Kannada fonts to `_data/themes.yml`, so nothing flashes between pages.
+2. To give it days of its own, add its name to `daily_themes` in `_config.yml`.
+3. Add its Kannada name, page colours and Kannada fonts to `_data/themes.yml`. This also puts it in the theme menu.
 
 `base.css` holds what every theme shares. Colours are written `light-dark(light, dark)`, so every theme has both modes. A theme sets the colour and font variables, then places the four regions: `.site-header`, `.site-nav`, `main` and `.site-aside`. The HTML is the same for every theme, so a new look should not need template changes.
 

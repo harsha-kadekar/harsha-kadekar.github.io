@@ -1,8 +1,7 @@
-# Local preview only. Adds the theme switcher to every page.
+# Local preview only: links stay on this computer and visits are not counted.
 #   bundle exec jekyll serve --config _config.yml,_config.preview.yml
 url: http://localhost:4000
 preview: true
-preview_themes: [hoysala, rangoli, ilkal, phalaka, suchi] # plus a "today" button
 # Let the browser reuse unchanged files; edits still show on refresh
 webrick:
   headers:

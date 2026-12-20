@@ -7,7 +7,7 @@
   --measure: 46rem;
 }
 body { font-size: .95rem; }
-.site { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3.5rem; grid-template-rows: auto auto auto 1fr; max-width: 78rem; padding: 2rem 2rem 6rem; 
+.site { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3.5rem; grid-template-rows: auto auto auto 1fr; max-width: 78rem; padding: 3.75rem 2rem 6rem; 
   grid-template-areas: "head main" "nav main" "aside main" ". main"; }
 .site-header { grid-area: head; } .site-nav { grid-area: nav; } main { grid-area: main; } .site-aside { grid-area: aside; }
 

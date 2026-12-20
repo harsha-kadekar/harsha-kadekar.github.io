@@ -54,6 +54,7 @@ h2 { font-size: 1.25rem; margin: 2.75rem 0 .8rem; }
   .site-aside { margin-top: 3rem; }
 }
 @media (max-width: 34rem) {
+  .layout-home .site-header { padding-top: 1.75rem; } /* room for the theme and mode buttons */
   :root { --edge: 1.4rem; }
   body::before { mask: var(--tower) 10px 0 / 12px 14px repeat-y, linear-gradient(90deg, #000 6px, transparent 6px 8px, #000 8px 10px, transparent 10px); }
   .site { padding: 1.5rem 1rem 6rem calc(var(--edge) + 1rem); }

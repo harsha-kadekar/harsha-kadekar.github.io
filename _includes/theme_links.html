@@ -1,13 +1,14 @@
 {% comment %}
   Writes the theme's page colour, font preloads and stylesheet, before anything is drawn.
   theme_config.theme is a theme name, or "daily" to let the visitor's date choose one.
+  A theme the visitor picked from the menu (assets/js/theme.js) comes before both.
 {% endcomment %}
 {% assign name = site.theme_config.theme %}{% if name == 'daily' %}{% assign name = site.theme_config.daily_themes | first %}{% endif %}
 {% assign theme = site.data.themes[name] %}
 {% capture links %}<style>:root{color-scheme:light dark;background:light-dark({{ theme.light }},{{ theme.dark }})}:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}</style>
   {% for font in theme.fonts %}<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ font | prepend: '/assets/fonts/' | append: '.woff2' | relative_url }}">
   {% endfor %}<link rel="stylesheet" id="theme" href="{{ name | prepend: '/assets/themes/' | append: '.css' | relative_url }}">{% endcapture %}
-{% if site.preview or site.theme_config.theme == 'daily' %}<script>
+<script>
   (function () {
     var facts = {{ site.data.themes | jsonify }};
     var daily = {{ site.theme_config.daily_themes | jsonify }};
@@ -30,7 +31,8 @@
       return list[day % n];
     }
     var pick = {% if site.theme_config.theme == 'daily' %}themeFor(new Date()){% else %}{{ name | jsonify }}{% endif %};
-    {% if site.preview %}{% include preview_pick.js %}{% endif %}
+    window.themeToday = pick;
+    try { if (facts.hasOwnProperty(sessionStorage.getItem('theme'))) pick = sessionStorage.getItem('theme'); } catch (e) { /* storage is blocked */ }
     var t = facts[pick];
     document.write('<style>:root{color-scheme:light dark;background:light-dark(' + t.light + ',' + t.dark + ')}:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}</style>');
     t.fonts.forEach(function (f) {
@@ -39,4 +41,4 @@
     document.write('<link rel="stylesheet" id="theme" href="{{ "/assets/themes/" | relative_url }}' + pick + '.css">');
   })();
   </script>
-  <noscript>{{ links }}</noscript>{% else %}{{ links }}{% endif %}
+  <noscript>{{ links }}</noscript>
