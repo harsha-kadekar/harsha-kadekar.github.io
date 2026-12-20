@@ -1,8 +1,10 @@
 # Posts under "Start here" on the home page, in this order.
 # slug = the post's address without the leading / and the .html
-- slug: why-i-am-in-the-same-team-since-i-joined
-  note: Nine years at Amazon, one team, and the reasons I stayed.
 - slug: how-bad-can-java-s-stop-the-world-pauses-get-and-how-does-rust-compare
   note: Measuring garbage collector pauses in Java, then the same program in Rust.
 - slug: citta-a-personal-meditation-tracking-app
   note: The local-first meditation app I am building.
+- slug: suggestions-to-college-freshers-joining-the-engineering-team
+  note: What I tell new engineers in their first weeks, starting with "ask questions".
+- slug: notes-on-learning-to-code-with-llms-2026-09-11
+  note: How I work with Claude and Codex, and what I still think through myself.
