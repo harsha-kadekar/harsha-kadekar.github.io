@@ -56,7 +56,12 @@ time, .count { font-variant-numeric: tabular-nums; }
 
 /* Long-form content */
 .prose { max-width: var(--measure); }
-.prose p, .prose li { text-align: start !important; } /* older posts justify inline, which leaves wide gaps */
+/* Straight edges on both sides; hyphens keep the gaps between words small */
+.prose p, .prose li { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty; }
+.prose .post-meta, .prose td p { text-align: start; }
+/* Phone columns are too narrow to justify: words drift apart. Some older posts justify inline, hence !important */
+@media (max-width: 34rem) { .prose p, .prose li { text-align: start !important; } }
+.prose code, .prose pre { hyphens: none; }
 .prose li { margin: .3em 0; }
 .prose img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
