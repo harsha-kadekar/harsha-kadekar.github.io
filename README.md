@@ -45,7 +45,7 @@ The themes:
 
 ## Fonts
 
-Tiro Kannada and Anek Kannada are in `assets/fonts/`, under the SIL Open Font License included there.
+Baloo Tamma 2 (hoysala) and Anek Kannada (the others) are in `assets/fonts/`, under the SIL Open Font License included there.
 
 ## Moving to my own server
 

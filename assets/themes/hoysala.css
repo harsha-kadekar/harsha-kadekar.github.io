@@ -2,7 +2,7 @@
    drawn as they were: one square turned about its centre. Below the menu runs a carved frieze.
    Colours are soapstone, pale when cut and near black when polished. */
 :root {
-  --kn: "Tiro Kannada";
+  --kn: "Baloo Tamma 2";
   --bg: light-dark(#eceeea, #161b19); --panel: light-dark(#dfe3dd, #222926); --ink: light-dark(#1f2723, #dfe5e0);
   --muted: light-dark(#55615a, #9aa8a0); --line: light-dark(#c3cbc4, #36413c);
   --link: light-dark(#2c5546, #a5cdb9); --accent: light-dark(#4b6358, #8fae9f);
@@ -37,7 +37,7 @@ body { font-size: 1.0625rem; line-height: 1.65; }
 .layout-home .site-brand::before { content: ""; position: absolute; top: 0; left: 50%; width: 18rem; height: 18rem; transform: translateX(-50%); background: var(--accent); mask: var(--star) center / contain no-repeat; }
 .layout-home .site-mark { width: 18rem; height: 18rem; padding: 6.291rem 3.499rem 3.422rem 3.516rem; margin-bottom: 1.25rem; }
 .layout-home .site-title { font-size: 2.9rem; line-height: 1.15; }
-.layout-home .site-title-native { display: block; margin-top: .4rem; font-size: 1.6rem; line-height: 1.5; }
+.layout-home .site-title-native { display: block; margin-top: .4rem; font-size: 1.6rem; font-weight: 600; line-height: 1.5; }
 .layout-home .site-tagline { display: block; margin: .3rem 0 0; color: var(--muted); }
 
 .site-nav { margin: 1.5rem 0 2.75rem; }
