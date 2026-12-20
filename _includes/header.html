@@ -1,0 +1,9 @@
+<header class="site-header">
+  <a class="site-brand" href="{{ '/' | relative_url }}">
+    {% include yantra.html %}
+    {% if page.layout == 'home' %}<h1 class="site-title">{{ site.title }}</h1>{% else %}<span class="site-title">{{ site.title }}</span>{% endif %}
+    <span class="site-title-native" lang="kn">{{ site.title_native }}</span>
+  </a>
+  <p class="site-tagline">{{ site.description | strip }}</p>
+  <button class="mode" type="button" aria-label="Dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</header>

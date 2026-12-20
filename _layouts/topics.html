@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% include page_title.html %}
+{% include topic_order.html %}
+{% for t in topic_names %}
+{% assign name = t | split: '|' | last %}
+<section class="topic" id="{{ name | slugify }}">
+  <h2>{{ name }} <span class="count">{{ site.categories[name].size }}</span></h2>
+  {% assign topic_posts = site.categories[name] %}
+  {% include post_list.html posts=topic_posts hide_category=true %}
+</section>
+{% endfor %}

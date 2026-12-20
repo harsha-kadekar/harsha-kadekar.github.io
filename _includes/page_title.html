@@ -1,0 +1,4 @@
+{% comment %} Page heading. Kannada comes from title_kn, or from the matching menu entry. {% endcomment %}
+{% assign here = page.url | remove: ".html" %}{% assign kn = page.title_kn %}
+{% unless kn %}{% for item in site.data.nav %}{% assign target = item.url | remove: ".html" %}{% if target == here %}{% assign kn = item.kn %}{% endif %}{% endfor %}{% endunless %}
+<h1>{% include label.html kn=kn en=page.title %}</h1>

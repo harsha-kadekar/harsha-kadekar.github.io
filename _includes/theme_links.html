@@ -1,0 +1,42 @@
+{% comment %}
+  Writes the theme's page colour, font preloads and stylesheet, before anything is drawn.
+  theme_config.theme is a theme name, or "daily" to let the visitor's date choose one.
+{% endcomment %}
+{% assign name = site.theme_config.theme %}{% if name == 'daily' %}{% assign name = site.theme_config.daily_themes | first %}{% endif %}
+{% assign theme = site.data.themes[name] %}
+{% capture links %}<style>:root{color-scheme:light dark;background:light-dark({{ theme.light }},{{ theme.dark }})}:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}</style>
+  {% for font in theme.fonts %}<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ font | prepend: '/assets/fonts/' | append: '.woff2' | relative_url }}">
+  {% endfor %}<link rel="stylesheet" id="theme" href="{{ name | prepend: '/assets/themes/' | append: '.css' | relative_url }}">{% endcapture %}
+{% if site.preview or site.theme_config.theme == 'daily' %}<script>
+  (function () {
+    var facts = {{ site.data.themes | jsonify }};
+    var daily = {{ site.theme_config.daily_themes | jsonify }};
+    // The days are cut into rounds as long as the list. Each round is its own shuffle, so every
+    // theme gets one day per round, and a round never opens with the theme that closed the last.
+    function shuffle(round) {
+      var list = daily.slice(), seed = round * 7919 + 17;
+      for (var i = list.length - 1; i > 0; i--) {
+        seed = (seed * 48271) % 2147483647;
+        var j = seed % (i + 1), keep = list[i];
+        list[i] = list[j]; list[j] = keep;
+      }
+      return list;
+    }
+    function themeFor(date) {
+      var n = daily.length;
+      var day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5;
+      var round = Math.floor(day / n), list = shuffle(round);
+      if (n > 2 && list[0] === shuffle(round - 1)[n - 1]) list.splice(0, 2, list[1], list[0]);
+      return list[day % n];
+    }
+    var pick = {% if site.theme_config.theme == 'daily' %}themeFor(new Date()){% else %}{{ name | jsonify }}{% endif %};
+    {% if site.preview %}{% include preview_pick.js %}{% endif %}
+    var t = facts[pick];
+    document.write('<style>:root{color-scheme:light dark;background:light-dark(' + t.light + ',' + t.dark + ')}:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}</style>');
+    t.fonts.forEach(function (f) {
+      document.write('<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ "/assets/fonts/" | relative_url }}' + f + '.woff2">');
+    });
+    document.write('<link rel="stylesheet" id="theme" href="{{ "/assets/themes/" | relative_url }}' + pick + '.css">');
+  })();
+  </script>
+  <noscript>{{ links }}</noscript>{% else %}{{ links }}{% endif %}

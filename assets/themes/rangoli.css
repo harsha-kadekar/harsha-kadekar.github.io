@@ -1,0 +1,65 @@
+/* rangoli: white lines on a red-earth doorstep, then a plain white house.
+   The rows of dots are the grid a rangoli is drawn over. */
+:root {
+  --floor: light-dark(#7c2a1a, #6b2416);
+  --bg: light-dark(#fff, #1b1311); --panel: light-dark(#f7f0ee, #2a1e1b); --ink: light-dark(#2a1c19, #ebdfdb); --muted: light-dark(#6f5a55, #b09c96); --line: light-dark(#e4d5d1, #453430);
+  --link: light-dark(#7c2a1a, #f0a48f); --accent: light-dark(#7c2a1a, #f0a48f);
+  --dots: radial-gradient(circle at center, var(--accent) 1.6px, transparent 2px) 0 50% / 16px 8px repeat-x;
+  --measure: 42rem;
+}
+.site { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3.5rem; max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 6rem;
+  grid-template-areas: "head head" "nav nav" "main aside"; }
+.site-header { grid-area: head; } .site-nav { grid-area: nav; } main { grid-area: main; } .site-aside { grid-area: aside; }
+
+/* The box shadow carries the colour to both window edges; the clip keeps it in its row */
+.site-header { background: var(--floor); color: #fff; box-shadow: 0 0 0 100vmax var(--floor); clip-path: inset(0 -100vmax); padding: .8rem 0; }
+.site-brand { display: flex; align-items: center; gap: .9rem; }
+.site-brand:focus-visible { outline-color: #fff; }
+.site-mark { width: 3rem; }
+.mode:focus-visible { outline-color: #fff; }
+.site-title { font-size: 1.4rem; font-weight: 600; }
+.site-tagline { display: none; }
+.layout-home .site-header { padding: 3rem 0 2.5rem; text-align: center; }
+.layout-home .site-brand { flex-direction: column; gap: 0; }
+.layout-home .site-mark { width: 13rem; margin-bottom: 1.25rem; }
+.layout-home .site-title { font-size: 2.75rem; }
+.layout-home .site-title-native { display: block; margin-top: .4rem; font-size: 1.4rem; line-height: 1.6; }
+.layout-home .site-tagline { display: block; margin: .4rem 0 0; color: #f6dfd9; }
+
+.site-nav { margin: .9rem 0 2.5rem; padding-bottom: 1.4rem; background: var(--dots); background-position: 0 100%; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
+.layout-home .site-nav ul { justify-content: center; }
+.site-nav a { display: block; padding: .3rem 0; color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav [aria-current] { color: var(--accent); }
+.site-nav [aria-current] { font-weight: 600; }
+
+h1 { font-size: 2rem; margin: 0 0 1.25rem; }
+h2 { font-size: 1.25rem; margin: 2.75rem 0 .8rem; }
+.intro { font-size: 1.2rem; }
+.intro p { margin-top: 0; }
+.featured li { margin-bottom: 1rem; }
+.featured li a { font-weight: 600; }
+.featured p { margin: .1rem 0 0; color: var(--muted); }
+.post-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: .35rem 0; }
+.post-list time, .post-list .category { font-size: .9rem; }
+.topics ul, .share ul { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.post-meta { display: flex; gap: 1.25rem; margin: -.5rem 0 2rem; color: var(--muted); }
+.post-footer { max-width: var(--measure); margin-top: 3.5rem; }
+.prose hr { height: 8px; border: 0; background: var(--dots); }
+.site-aside { font-size: .95rem; }
+.site-aside section { margin-bottom: 2rem; }
+.site-aside h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.site-aside h2 > span { display: block; }
+.site-aside h2 > .sep { display: none; }
+.contact li { margin: .25rem 0; }
+
+@media (max-width: 56rem) {
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nav" "main" "aside"; }
+  .site-aside { margin-top: 3rem; padding-top: 1.75rem; background: var(--dots); background-position: 0 0; }
+}
+@media (max-width: 34rem) {
+  .site { padding-inline: 1.1rem; }
+  .layout-home .site-mark { width: 10rem; }
+  .post-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
+  .post-list a { grid-column: 1 / -1; grid-row: 1; }
+}

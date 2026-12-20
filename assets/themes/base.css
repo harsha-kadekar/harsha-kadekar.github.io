@@ -1,0 +1,78 @@
+/* Shared by every theme: resets, long-form content and safe defaults.
+   A theme sets the variables below and places the regions:
+   .site-header .site-nav main .site-aside */
+/* Kannada fonts, downloaded only when a page has Kannada text */
+@font-face { font-family: "Tiro Kannada"; font-weight: 400; font-display: swap; src: url("../fonts/tiro-kannada-400.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anek Kannada"; font-weight: 400; font-display: swap; src: url("../fonts/anek-kannada-400.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anek Kannada"; font-weight: 700; font-display: swap; src: url("../fonts/anek-kannada-700.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+
+/* Keep the old page on screen until the new one is ready, where supported */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .12s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Every colour is light-dark(light, dark). The reader's choice sets data-mode. */
+:root { color-scheme: light dark; }
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
+:root {
+  --bg: light-dark(#fff, #181818); --panel: light-dark(#f4f4f4, #242424); --ink: light-dark(#222, #e2e2e2);
+  --muted: light-dark(#666, #a0a0a0); --line: light-dark(#ddd, #3a3a3a);
+  --link: light-dark(#05c, #8ab8ff); --accent: var(--link);
+  --code-key: light-dark(#7a3e9d, #d3a4f0); --code-str: light-dark(#22703a, #9ed48a); --code-num: light-dark(#a3480f, #f0ac7a);
+  --kn: "Anek Kannada";
+  --body: var(--kn), system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --display: var(--body);
+  --mono: var(--kn), ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --measure: 68ch;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { position: relative; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--body); font-synthesis-weight: none; overflow-wrap: break-word; }
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.25; text-wrap: balance; }
+main { min-width: 0; }
+time, .count { font-variant-numeric: tabular-nums; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 9; padding: 8px; background: var(--bg); }
+
+.site-brand { color: inherit; text-decoration: none; }
+.site-title { margin: 0; font-family: var(--display); line-height: 1.25; }
+.site-title-native { display: none; }
+.site-mark { display: block; height: auto; fill: none; stroke: currentColor; stroke-width: .9px; stroke-linecap: round; stroke-linejoin: round; }
+.site-mark path { vector-effect: non-scaling-stroke; }
+.layout-home .site-mark { stroke-width: 1.5px; }
+.mode { position: absolute; top: .6rem; right: .6rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mode[hidden] { display: none; }
+/* Menu: Kannada above, English below */
+.site-nav a > span { display: block; line-height: 1.4; }
+.site-nav .sep { display: none; }
+.site-nav .en { font-size: .8em; }
+.site-nav ul, .site-aside ul, .post-list, .featured ul, .topics ul, .share ul { list-style: none; margin: 0; padding: 0; }
+.by, .category, .count, .post-list time { color: var(--muted); }
+.by { display: block; }
+
+/* Long-form content */
+.prose { max-width: var(--measure); }
+.prose p, .prose li { text-align: start !important; } /* older posts justify inline, which leaves wide gaps */
+.prose li { margin: .3em 0; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.prose blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 1px solid var(--accent); color: var(--muted); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: .4rem .7rem; border: 1px solid var(--line); text-align: start; }
+.prose h2 { margin: 2.2em 0 .6em; }
+.prose h3 { margin: 1.8em 0 .5em; }
+code { font-family: var(--mono); font-size: .9em; }
+:not(pre) > code { background: var(--panel); padding: .1em .3em; }
+pre { overflow-x: auto; padding: 1rem; background: var(--panel); line-height: 1.5; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kt, .highlight .kc, .highlight .nt { color: var(--code-key); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sh { color: var(--code-str); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .nv { color: var(--code-num); }
+
+/* Search */
+.search label { display: block; margin-bottom: .4rem; }
+.search input { width: 100%; max-width: 34rem; padding: .6rem .75rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--muted); }

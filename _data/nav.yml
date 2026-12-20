@@ -1,0 +1,7 @@
+- { title: Home, kn: ಮುಖಪುಟ, url: / }
+- { title: About, kn: ನನ್ನ ಬಗ್ಗೆ, url: /about.html }
+- { title: Now, kn: ಈಗ, url: /now.html }
+- { title: Projects, kn: ಯೋಜನೆಗಳು, url: /personal-projects.html }
+- { title: Books, kn: ಪುಸ್ತಕಗಳು, url: /book-summary-archive.html }
+- { title: Movies, kn: ಸಿನಿಮಾ, url: /movies.html }
+- { title: Search, kn: ಹುಡುಕಿ, url: /search.html }

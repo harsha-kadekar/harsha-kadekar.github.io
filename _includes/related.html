@@ -1,0 +1,20 @@
+{% comment %} Three posts from the same category: the ones just before this post, topped up with the newest. {% endcomment %}
+{% assign category = page.categories | first %}
+{% if category %}{% assign pool = site.categories[category] %}{% else %}{% assign pool = site.posts %}{% endif %}
+{% assign picks = '' | split: '' %}
+{% assign passed = false %}
+{% for p in pool %}
+  {% if p.url == page.url %}{% assign passed = true %}
+  {% elsif passed and picks.size < 3 %}{% assign picks = picks | push: p %}{% endif %}
+{% endfor %}
+{% for p in pool %}
+  {% if p.url == page.url or picks.size >= 3 %}{% break %}{% endif %}
+  {% assign picks = picks | push: p %}
+{% endfor %}
+{% if picks.size > 0 %}
+<section class="related">
+  {% if category %}{% assign more = category | prepend: 'More in ' %}{% else %}{% assign more = 'More posts' %}{% endif %}
+  <h2>{% include label.html kn=site.data.labels.more en=more %}</h2>
+  {% include post_list.html posts=picks hide_category=true %}
+</section>
+{% endif %}

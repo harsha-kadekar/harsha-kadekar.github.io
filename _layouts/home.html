@@ -1,13 +1,32 @@
 ---
 layout: default
 ---
-<header>
-  <h1>{{ site.title }}</h1>
-  {%-if site.theme_config.show_description-%}
-    <p>{{ site.description }}</p>
-  {%-endif-%}
-</header>
+<section class="intro">
+  {{ content }}
+</section>
 
-{%-include menu_item.html collection=site.data.menu.entries-%}
+<section class="featured">
+  <h2>{% include label.html kn=site.data.labels.start_here en="Start here" %}</h2>
+  <ul>
+    {% for f in site.data.featured %}
+    {% assign url = f.slug | prepend: '/' | append: '.html' %}
+    {% assign post = site.posts | where: 'url', url | first %}
+    {% if post %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <p>{{ f.note }}</p></li>{% endif %}
+    {% endfor %}
+  </ul>
+</section>
 
-{{ content }}
+<section class="latest">
+  <h2>{% include label.html kn=site.data.labels.latest_posts en="Latest posts" %}</h2>
+  {% include post_list.html posts=site.posts limit=site.theme_config.latest_posts %}
+  <p class="more"><a href="{{ '/archive.html' | relative_url }}">All {{ site.posts.size }} posts</a></p>
+</section>
+
+<section class="topics">
+  <h2>{% include label.html kn=site.data.labels.topics en="Topics" %}</h2>
+  {% include topic_order.html %}
+  <ul>
+    {% for t in topic_names %}{% assign name = t | split: '|' | last %}<li><a href="{{ '/topics.html' | relative_url }}#{{ name | slugify }}">{{ name }}</a> <span class="count">{{ site.categories[name].size }}</span></li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,27 @@
+<div id="preview-switcher" style="position:fixed;right:12px;bottom:12px;z-index:9;display:flex;flex-wrap:wrap;max-width:calc(100vw - 24px);gap:4px;padding:6px;background:#fff;border:1px solid #888;border-radius:6px;font:14px system-ui,sans-serif">
+  <button type="button" onclick="location.search='?theme=today'" style="font:inherit;padding:6px 10px;border:0;border-radius:4px;cursor:pointer">today</button>
+  {% for t in site.preview_themes %}<button type="button" data-theme="{{ t }}" style="font:inherit;padding:6px 10px;border:0;border-radius:4px;cursor:pointer">{{ t }}</button>{% endfor %}
+</div>
+<script>
+  (function () {
+    var link = document.getElementById('theme');
+    var buttons = document.querySelectorAll('#preview-switcher [data-theme]');
+    function mark() {
+      buttons.forEach(function (b) {
+        var on = link.href.indexOf('/' + b.dataset.theme + '.css') > 0;
+        b.setAttribute('aria-pressed', on);
+        b.style.background = on ? '#222' : '#eee';
+        b.style.color = on ? '#fff' : '#222';
+      });
+    }
+    buttons.forEach(function (b) {
+      b.onclick = function () {
+        localStorage.setItem('theme', b.dataset.theme);
+        document.documentElement.style.background = 'var(--bg)';
+        link.href = '{{ "/assets/themes/" | relative_url }}' + b.dataset.theme + '.css';
+        mark();
+      };
+    });
+    mark();
+  })();
+</script>

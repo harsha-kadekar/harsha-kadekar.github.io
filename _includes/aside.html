@@ -1,0 +1,17 @@
+<aside class="site-aside" aria-label="Reading and contact">
+  <section class="reading">
+    <h2>{% include label.html kn=site.data.labels.reading en="Currently reading" %}</h2>
+    <ul>
+      {% for book in site.data.reading %}<li><a href="{{ book.url }}">{{ book.title }}</a> <span class="by">{{ book.author }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="contact">
+    <h2>{% include label.html kn=site.data.labels.contact en="Contact" %}</h2>
+    <ul>
+      {% for c in site.data.contacts %}<li><a href="{{ c.url }}">{{ c.title }}</a></li>
+      {% endfor %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+    </ul>
+  </section>
+</aside>

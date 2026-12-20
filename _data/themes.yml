@@ -1,0 +1,7 @@
+# What the browser needs before a theme's CSS arrives: the page colour in light and dark
+# (same as --bg, so no white screen between pages) and the Kannada fonts to fetch early.
+hoysala: { light: "#eceeea", dark: "#161b19", fonts: [tiro-kannada-400] }
+rangoli: { light: "#fff", dark: "#1b1311", fonts: [anek-kannada-400, anek-kannada-700] }
+ilkal: { light: "#fcfcfe", dark: "#14162b", fonts: [anek-kannada-400, anek-kannada-700] }
+phalaka: { light: "#fff", dark: "#12191c", fonts: [anek-kannada-400, anek-kannada-700] }
+suchi: { light: "#fafafa", dark: "#16181d", fonts: [anek-kannada-400, anek-kannada-700] }

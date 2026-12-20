@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
-
-{%-include back_link.html-%}
-
-<h1>{{ page.title }}</h1>
-
-<a href="{{ site.baseurl }}/search.html"><b>Search for post in the blog</b></a>
-
-{%-include post_list.html category=page.which_category-%}
+{% if page.which_category %}{% assign posts = site.categories[page.which_category] %}{% else %}{% assign posts = site.posts %}{% endif %}
+{% include page_title.html %}
+{% assign years = posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+{% for y in years %}
+<section class="year">
+  <h2>{{ y.name }}</h2>
+  {% include post_list.html posts=y.items hide_category=page.which_category %}
+</section>
+{% endfor %}

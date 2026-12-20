@@ -1,0 +1,69 @@
+/* ilkal: the sari from Ilkal, Karnataka. A crimson border with its row of temple
+   towers runs down the left edge; the cloth beside it is plain, the text indigo. */
+:root {
+  --border: light-dark(#a3173a, #b8244a);
+  --bg: light-dark(#fcfcfe, #14162b); --panel: light-dark(#eeeff7, #20233f); --ink: light-dark(#1e2146, #dfe1f2); --muted: light-dark(#5c6083, #9fa3c6); --line: light-dark(#d5d7e6, #353a60);
+  --link: light-dark(#a3173a, #ff93a8); --accent: light-dark(#a3173a, #ff93a8);
+  --edge: 2.75rem;
+  --measure: 42rem;
+}
+/* Solid selvedge, a fine line, then stepped towers pointing into the cloth */
+body::before { content: ""; position: fixed; inset: 0 auto 0 0; width: var(--edge); background: var(--border);
+  --tower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M0 0h4v4h5v4h5v4h5v4h-5v4h-5v4H4v4H0z'/%3E%3C/svg%3E");
+  mask: var(--tower) 20px 0 / 24px 28px repeat-y, linear-gradient(90deg, #000 12px, transparent 12px 15px, #000 15px 20px, transparent 20px); }
+.site { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3.5rem; max-width: 70rem; margin: 0 auto; padding: 2.5rem 2rem 6rem calc(var(--edge) + 2.5rem);
+  grid-template-areas: "head head" "nav nav" "main aside"; }
+.site-header { grid-area: head; } .site-nav { grid-area: nav; } main { grid-area: main; } .site-aside { grid-area: aside; }
+
+.site-brand { display: inline-flex; align-items: center; gap: 1rem; }
+.site-mark { width: 3.25rem; }
+.site-title { font-size: 1.5rem; font-weight: 700; }
+.site-tagline { display: none; }
+.layout-home .site-brand { gap: 1.5rem; }
+.layout-home .site-mark { width: 8rem; }
+.layout-home .site-title { font-size: 3rem; line-height: 1.1; }
+.layout-home .site-title-native { display: block; align-self: flex-end; padding-bottom: 1.6rem; font-size: 1.6rem; line-height: 1.4; color: var(--accent); }
+.layout-home .site-tagline { display: block; margin: .75rem 0 0; color: var(--muted); }
+
+.site-nav { margin: 1.5rem 0 2.75rem; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.75rem; }
+.site-nav a { display: block; padding: .3rem 0; color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav [aria-current] { color: var(--accent); }
+.site-nav [aria-current] { font-weight: 600; }
+
+h1 { font-size: 2.1rem; margin: 0 0 1.25rem; }
+h2 { font-size: 1.25rem; margin: 2.75rem 0 .8rem; }
+.intro { font-size: 1.2rem; max-width: 42rem; }
+.intro p { margin-top: 0; }
+.featured li { margin-bottom: 1rem; }
+.featured li a { font-weight: 600; }
+.featured p { margin: .1rem 0 0; color: var(--muted); }
+.post-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: .35rem 0; }
+.post-list time, .post-list .category { font-size: .9rem; }
+.post-list a { color: var(--ink); text-decoration-color: var(--accent); }
+.topics ul, .share ul { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.post-meta { display: flex; gap: 1.25rem; margin: -.5rem 0 2rem; color: var(--muted); }
+.post-footer { max-width: var(--measure); margin-top: 3.5rem; }
+.site-aside { font-size: .95rem; }
+.site-aside section { margin-bottom: 2rem; }
+.site-aside h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.contact li { margin: .25rem 0; }
+
+@media (max-width: 56rem) {
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nav" "main" "aside"; }
+  .site-aside { margin-top: 3rem; }
+}
+@media (max-width: 34rem) {
+  :root { --edge: 1.4rem; }
+  body::before { mask: var(--tower) 10px 0 / 12px 14px repeat-y, linear-gradient(90deg, #000 6px, transparent 6px 8px, #000 8px 10px, transparent 10px); }
+  .site { padding: 1.5rem 1rem 6rem calc(var(--edge) + 1rem); }
+  .layout-home .site-brand { flex-wrap: wrap; gap: .25rem 1rem; }
+  .layout-home .site-mark { width: 5rem; }
+  .layout-home .site-title { font-size: 2.25rem; }
+  .layout-home .site-title-native { padding: 0; align-self: center; font-size: 1.3rem; }
+  .post-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
+  .post-list a { grid-column: 1 / -1; grid-row: 1; }
+}
+/* Narrow sidebar: one language per line */
+.site-aside h2 > span { display: block; }
+.site-aside h2 > .sep { display: none; }

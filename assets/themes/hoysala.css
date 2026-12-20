@@ -1,0 +1,77 @@
+/* hoysala: the temples of Belur and Halebidu. The yantra stands on a star-shaped platform,
+   drawn as they were: one square turned about its centre. Below the menu runs a carved frieze.
+   Colours are soapstone, pale when cut and near black when polished. */
+:root {
+  --kn: "Tiro Kannada";
+  --bg: light-dark(#eceeea, #161b19); --panel: light-dark(#dfe3dd, #222926); --ink: light-dark(#1f2723, #dfe5e0);
+  --muted: light-dark(#55615a, #9aa8a0); --line: light-dark(#c3cbc4, #36413c);
+  --link: light-dark(#2c5546, #a5cdb9); --accent: light-dark(#4b6358, #8fae9f);
+  --body: var(--kn), "Noto Serif", Charter, "Bitstream Charter", Cambria, "Noto Serif Devanagari", serif;
+  --measure: 42rem;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' d='M200 2L232.9 34.9L275.8 17.1L293.5 60L340 60L340 106.5L382.9 124.2L365.1 167.1L398 200L365.1 232.9L382.9 275.8L340 293.5L340 340L293.5 340L275.8 382.9L232.9 365.1L200 398L167.1 365.1L124.2 382.9L106.5 340L60 340L60 293.5L17.1 275.8L34.9 232.9L2 200L34.9 167.1L17.1 124.2L60 106.5L60 60L106.5 60L124.2 17.1L167.1 34.9ZM200 14L230.9 44.9L271.2 28.2L287.9 68.5L331.5 68.5L331.5 112.1L371.8 128.8L355.1 169.1L386 200L355.1 230.9L371.8 271.2L331.5 287.9L331.5 331.5L287.9 331.5L271.2 371.8L230.9 355.1L200 386L169.1 355.1L128.8 371.8L112.1 331.5L68.5 331.5L68.5 287.9L28.2 271.2L44.9 230.9L14 200L44.9 169.1L28.2 128.8L68.5 112.1L68.5 68.5L112.1 68.5L128.8 28.2L169.1 44.9ZM200 30L228.2 58.2L265.1 42.9L280.3 79.8L320.2 79.8L320.2 119.7L357.1 134.9L341.8 171.8L370 200L341.8 228.2L357.1 265.1L320.2 280.3L320.2 320.2L280.3 320.2L265.1 357.1L228.2 341.8L200 370L171.8 341.8L134.9 357.1L119.7 320.2L79.8 320.2L79.8 280.3L42.9 265.1L58.2 228.2L30 200L58.2 171.8L42.9 134.9L79.8 119.7L79.8 79.8L119.7 79.8L134.9 42.9L171.8 58.2Z'/%3E%3C/svg%3E");
+  /* Friezes, each as image, position / size, repeat. The band is 40px: 2px moulding, 36px of
+     carving, 2px moulding. Elephants stand on the lower one. */
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 2L32 16L16 30L0 16z'/%3E%3Cpath transform='rotate(0 16 16)' d='M16 16C11 12 12 8 16 6.5C20 8 21 12 16 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(90 16 16)' d='M16 16C11 12 12 8 16 6.5C20 8 21 12 16 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(180 16 16)' d='M16 16C11 12 12 8 16 6.5C20 8 21 12 16 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(270 16 16)' d='M16 16C11 12 12 8 16 6.5C20 8 21 12 16 16z' fill='%23000' stroke='none'/%3E%3Cpath d='M48 2L64 16L48 30L32 16z'/%3E%3Cpath transform='rotate(0 48 16)' d='M48 16C43 12 44 8 48 6.5C52 8 53 12 48 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(90 48 16)' d='M48 16C43 12 44 8 48 6.5C52 8 53 12 48 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(180 48 16)' d='M48 16C43 12 44 8 48 6.5C52 8 53 12 48 16z' fill='%23000' stroke='none'/%3E%3Cpath transform='rotate(270 48 16)' d='M48 16C43 12 44 8 48 6.5C52 8 53 12 48 16z' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 0 6px / 56px 28px round no-repeat;
+  --elephants: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 0 126 63'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M-9-9H120V80H-9z'/%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M62 12C56 17 55 27 60 33C65 33 69 27 69 19'/%3E%3Cpath d='M29 12.5C27 22 27 31 29 40H47C49 31 49 22 47 12.5'/%3E%3Cpath d='M32 34H44' stroke-width='2'/%3E%3C/g%3E%3Ccircle cx='75' cy='17' r='1.7'/%3E%3C/mask%3E%3C/defs%3E%3Cpath mask='url(%23m)' d='M13 30C13 17 24 11 37 11C46 11 52 13 57 13C60 7 66 4 72 5C79 6 83 12 84 20C85 28 86 35 86 42C86 48 88 51 90 49C92 47 91 44 93 44C96 45 95 55 89 56C82 57 79 51 79 44C79 39 78 36 76 34C74 36 72 37 70 37C71 45 73 52 74 61L64 61C63 55 62 50 60 46C59 51 58 56 58 61L49 61C49 55 49 50 48 46C43 47 38 47 34 46C33 51 34 56 35 61L26 61C25 57 24 53 23 50C21 53 20 57 20 61L11 61C11 53 14 47 14 40C13 37 13 33 13 30Z'/%3E%3Cpath d='M14 24C8 27 8 35 7 43' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M77 34C81 37 85 37 89 33' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 4px / 72px 36px round no-repeat;
+  --frieze: var(--flower);
+}
+body { font-size: 1.0625rem; line-height: 1.65; }
+.site { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 3.5rem; max-width: 64rem; margin: 0 auto; padding: 2rem 1.5rem 6rem;
+  grid-template-areas: "head head" "nav nav" "main aside"; }
+.site-header { grid-area: head; } .site-nav { grid-area: nav; } main { grid-area: main; } .site-aside { grid-area: aside; }
+
+.site-brand { display: inline-flex; align-items: center; gap: .9rem; }
+.site-mark { width: 3.4rem; }
+.site-title { font-size: 1.5rem; font-weight: 600; }
+.site-tagline { display: none; }
+/* Elephants lead the procession on the home page; flowers run on every other page */
+.layout-home { --frieze: var(--elephants); }
+.layout-home .site-header { text-align: center; }
+.layout-home .site-brand { position: relative; flex-direction: column; gap: 0; }
+/* Star and yantra share one 18rem square. The yantra is wide above and narrow below, so the
+   top padding is larger: it evens out the space to the star, with the tip on its centre line. */
+.layout-home .site-brand::before { content: ""; position: absolute; top: 0; left: 50%; width: 18rem; height: 18rem; transform: translateX(-50%); background: var(--accent); mask: var(--star) center / contain no-repeat; }
+.layout-home .site-mark { width: 18rem; height: 18rem; padding: 6.291rem 3.499rem 3.422rem 3.516rem; margin-bottom: 1.25rem; }
+.layout-home .site-title { font-size: 2.9rem; line-height: 1.15; }
+.layout-home .site-title-native { display: block; margin-top: .4rem; font-size: 1.6rem; line-height: 1.5; }
+.layout-home .site-tagline { display: block; margin: .3rem 0 0; color: var(--muted); }
+
+.site-nav { margin: 1.5rem 0 2.75rem; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.layout-home .site-nav ul { justify-content: center; }
+.site-nav a { display: block; padding: .2rem 0; color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav [aria-current] { color: var(--link); }
+.site-nav [aria-current] { font-weight: 600; }
+/* Frieze: plain moulding, carving, plain moulding */
+.site-nav::after { content: ""; display: block; height: 40px; margin-top: 1.25rem;
+  background: var(--accent);
+  mask: linear-gradient(#000 0 0) top / 100% 2px no-repeat, linear-gradient(#000 0 0) bottom / 100% 2px no-repeat, var(--frieze); }
+
+h1 { font-size: 2rem; font-weight: 600; margin: 0 0 1.25rem; }
+h2 { font-size: 1.3rem; font-weight: 600; margin: 2.75rem 0 .8rem; }
+.intro { font-size: 1.2rem; }
+.intro p { margin-top: 0; }
+.featured li { margin-bottom: 1rem; }
+.featured li a { font-size: 1.1rem; }
+.featured p { margin: .1rem 0 0; color: var(--muted); }
+.post-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: .35rem 0; }
+.post-list time, .post-list .category { font-size: .9rem; }
+.topics ul, .share ul { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.post-meta { display: flex; gap: 1.25rem; margin: -.5rem 0 2rem; color: var(--muted); }
+.post-footer { max-width: var(--measure); margin-top: 3.5rem; }
+.site-aside { font-size: .95rem; }
+.site-aside section { margin-bottom: 2rem; }
+.site-aside h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.site-aside h2 > span { display: block; }
+.site-aside h2 > .sep { display: none; }
+.contact li { margin: .25rem 0; }
+
+@media (max-width: 56rem) {
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nav" "main" "aside"; }
+  .site-aside { margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--accent); }
+}
+@media (max-width: 34rem) {
+  .site { padding-inline: 1.1rem; }
+  .post-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
+  .post-list a { grid-column: 1 / -1; grid-row: 1; }
+}

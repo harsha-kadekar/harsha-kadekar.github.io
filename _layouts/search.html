@@ -1,27 +1,12 @@
 ---
 layout: default
 ---
-
-{%-include back_link.html-%}
-
-<hr>
-<h3 class="h3-centered">Search among the published posts</h3>
-<hr>
-
-<!-- Html Elements for Search -->
-<div id="search-container">
-<input type="text" id="search-input" class="search-input" placeholder="search...">
-<ul id="results-container"></ul>
-</div>
-
-<!-- Script pointing to search-script.js -->
-<script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
-<!-- Configuration -->
-<script>
-SimpleJekyllSearch({
-  searchResultTemplate: '<li><a href="{url}"><b>{title}</b></a> | date: {date} | category: <i>{category}</i> </li>',
-  searchInput: document.getElementById('search-input'),
-  resultsContainer: document.getElementById('results-container'),
-  json: '/search.json'
-})
-</script>
+{% include page_title.html %}
+<form class="search" action="{{ page.url | relative_url }}" method="get" role="search">
+  <label for="q">Title, topic, tag or date</label>
+  <input type="search" id="q" name="q" autocomplete="off" data-index="{{ '/search.json' | relative_url }}">
+</form>
+<p id="search-status" role="status"></p>
+<ul id="search-results" class="post-list"></ul>
+<noscript><p>Search needs JavaScript. The <a href="{{ '/archive.html' | relative_url }}">archive</a> lists every post.</p></noscript>
+<script src="{{ '/assets/js/search.js' | relative_url }}"></script>

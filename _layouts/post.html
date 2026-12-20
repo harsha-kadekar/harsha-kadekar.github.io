@@ -1,15 +1,27 @@
 ---
 layout: default
 ---
-
-{%-include back_link.html-%}
-
-<article>
-  <p class="post-meta">
-    <time datetime="{{ page.date }}">{{ page.date | date: site.theme_config.date_format }}</time>
-  </p>
-  
-  <h1>{{ page.title }}</h1>
-
+{% assign category = page.categories | first %}
+<article class="prose">
+  <header class="post-header">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: site.theme_config.date_format }}</time>
+      {% if category %}<a class="category" href="{{ '/topics.html' | relative_url }}#{{ category | slugify }}">{{ category }}</a>{% endif %}
+    </p>
+  </header>
   {{ content }}
 </article>
+<footer class="post-footer">
+  {% assign link = page.url | absolute_url | url_encode %}
+  {% assign subject = page.title | url_encode | replace: '+', '%20' %}
+  <section class="share">
+    <h2>{% include label.html kn=site.data.labels.share en="Share or reply" %}</h2>
+    <ul>
+      <li><a href="mailto:{{ site.email }}?subject=Re:%20{{ subject }}">Reply by email</a></li>
+      <li><a href="https://twitter.com/intent/tweet?url={{ link }}&amp;text={{ subject }}">Share on X</a></li>
+      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ link }}">Share on LinkedIn</a></li>
+    </ul>
+  </section>
+  {% include related.html %}
+</footer>

@@ -1,32 +1,39 @@
 title: Smṛti # name of the site
+title_native: ಸ್ಮೃತಿ # the same name in Kannada, shown by the themes that use it
 author: Harsha Kadekar # name of site's author
 avatar: "https://www.gravatar.com/avatar/8f9cd2a1d3abcbfc9dc168035977ba44"
 email: harsha.kadekar@gmail.com # email of site's author
 blog_assets_location: "/assets"
-url: https://harsha-kadekar.github.io # root address of the site
+url: https://www.harsha-kadekar.blog # root address of the site
 baseurl: "" # subpath of the site, e.g. "/blog" (leave it blank "" if you're site shouldn't use a subpath)
-twitter: kadekarHarsha
+twitter:
+  username: kadekarHarsha
 github: harsha-kadekar
 description: > # description of the site (multiple lines allowed)
   That which is remembered. Generated from thoughts & memory.
 
 permalink: /:slug.html
 
-favicon: "saraswathi_yantra.jpeg" # name+extension of favicon (which must be put on the root folder)
+favicon: "assets/yantra.svg" # name+extension of favicon (which must be put on the root folder)
 goat_counter: "hkadekar" # put your GoatCounter name if you want to use GoatCounter analytics
 
-# theme: no-style-please # if you are using GitHub Pages, change it to remote_theme: riggraz/no-style-please
-remote_theme: riggraz/no-style-please
-
 theme_config:
-  appearance: "light" # can be "light", "dark" or "auto"
-  back_home_text: "Home" # customize text for homepage link in post layout
+  theme: daily # "daily", or one name to always use it: hoysala, rangoli, ilkal, phalaka, suchi
+  daily_themes: [hoysala, rangoli, ilkal, phalaka, suchi] # take turns by date; the first is used without JavaScript
   date_format: "%Y-%m-%d" # customize how date is formatted
-  show_description: true # show blog description in home page
-
-sass:
-  style: :compressed
+  latest_posts: 10 # how many posts the home page lists
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+
+# Files that are never published (setting this replaces Jekyll's own defaults)
+exclude:
+  - README.md
+  - LICENSE.txt
+  - Gemfile
+  - Gemfile.lock
+  - no-style-please.gemspec
+  - converter_config.yaml
+  - vendor
+  - node_modules

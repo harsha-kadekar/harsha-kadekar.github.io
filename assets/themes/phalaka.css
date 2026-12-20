@@ -1,0 +1,63 @@
+/* phalaka (board): the Excalidraw sketch. Centred masthead, nav bar, left sidebar, posts. */
+:root {
+  --bg: light-dark(#fff, #12191c); --panel: light-dark(#e9f1f2, #1e292d); --ink: light-dark(#17262b, #dbe4e6); --muted: light-dark(#55686e, #94a6ab); --line: light-dark(#c6d6d9, #324147);
+  --link: light-dark(#0a5568, #84cadb); --accent: light-dark(#0a5568, #84cadb);
+  --measure: 44rem;
+}
+.site { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; max-width: 70rem; margin: 0 auto; padding: 0 1.5rem 6rem;
+  grid-template-areas: "head head" "nav nav" "aside main"; }
+.site-header { grid-area: head; } .site-nav { grid-area: nav; } main { grid-area: main; } .site-aside { grid-area: aside; }
+
+.site-header { display: flex; align-items: center; padding: 1.5rem 0; }
+.site-brand { display: flex; align-items: center; gap: 1rem; }
+.site-mark { width: 3rem; }
+.site-title { font-size: 1.5rem; font-weight: 700; }
+.site-tagline { display: none; }
+.layout-home .site-header { flex-direction: column; text-align: center; padding: 2.5rem 0 2rem; }
+.layout-home .site-brand { flex-direction: column; gap: .6rem; }
+.layout-home .site-mark { width: 9rem; }
+.layout-home .site-title { font-size: 2.75rem; line-height: 1.1; }
+.layout-home .site-tagline { display: block; margin: .4rem 0 0; color: var(--muted); }
+
+.site-nav { margin-bottom: 2.5rem; border-block: 1px solid var(--line); }
+.site-nav ul { display: flex; flex-wrap: wrap; }
+.site-nav a { display: block; padding: .8rem 1.1rem; color: var(--ink); text-decoration: none; }
+.site-nav li:first-child a { margin-left: -1.1rem; }
+.layout-home .site-nav ul { justify-content: center; }
+.site-nav a:hover { color: var(--link); }
+.site-nav [aria-current] { color: var(--link); font-weight: 600; }
+
+h1 { font-size: 2.1rem; margin: 0 0 1.25rem; }
+h2 { font-size: 1.3rem; margin: 2.75rem 0 .8rem; }
+.intro { font-size: 1.2rem; max-width: 42rem; }
+.intro p { margin-top: 0; }
+
+.site-aside { font-size: .95rem; }
+.site-aside section { margin-bottom: 2rem; }
+.site-aside h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.contact li { margin: .25rem 0; }
+
+.featured ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.featured li a { font-weight: 650; line-height: 1.35; display: block; }
+.featured p { margin: .4rem 0 0; color: var(--muted); font-size: .95rem; }
+.post-list li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: .4rem 0; }
+.post-list time, .post-list .category { font-size: .9rem; }
+.topics ul, .share ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.post-meta { display: flex; gap: 1.25rem; margin: -.5rem 0 2rem; color: var(--muted); }
+.post-footer { max-width: var(--measure); margin-top: 3.5rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 52rem) {
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nav" "main" "aside"; padding-inline: 1.1rem; }
+  .site-aside { margin-top: 3rem; }
+  .featured ul { grid-template-columns: minmax(0, 1fr); }
+  .site-nav { margin-bottom: 1.75rem; }
+  .site-nav a { padding: .7rem .75rem; }
+  .site-nav li:first-child a { margin-left: -.75rem; }
+}
+@media (max-width: 34rem) {
+  .post-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
+  .post-list a { grid-column: 1 / -1; grid-row: 1; }
+}
+/* Narrow sidebar: one language per line */
+.site-aside h2 > span { display: block; }
+.site-aside h2 > .sep { display: none; }
